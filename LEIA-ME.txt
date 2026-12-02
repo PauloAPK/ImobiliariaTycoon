@@ -1,0 +1,12 @@
+IMOBILIÁRIA TYCOON — projeto Android
+
+O jogo é infinito: os valores dos imóveis crescem conforme o nível e a carreira não tem limite de níveis. O progresso fica salvo no próprio aparelho (localStorage do WebView), e funciona offline.
+
+COMO GERAR O APK:
+1. Instale o Android Studio em um computador.
+2. Abra a pasta ImobiliariaTycoon no Android Studio.
+3. Aguarde o Gradle sincronizar (é necessária internet na primeira vez para baixar o Android Gradle Plugin e o SDK, se ainda não estiverem instalados).
+4. Selecione Build > Build Bundle(s) / APK(s) > Build APK(s).
+5. O APK será gerado em app/build/outputs/apk/debug/app-debug.apk.
+
+Este pacote contém o projeto-fonte Android. Não contém um APK compilado.

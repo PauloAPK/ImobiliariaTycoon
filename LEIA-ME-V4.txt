@@ -1,0 +1,13 @@
+IMOBILIARIA TYCOON V4 - EQUIPE AUTOMATICA
+
+NOVO SISTEMA:
+- Funcionarios geram oportunidades de compradores automaticamente.
+- Quanto maior a equipe e o nivel, menor o intervalo entre oportunidades.
+- Oportunidades aparecem na Central de Oportunidades.
+- Cada cliente tem personalidade, valor de imovel e chance estimada.
+- O jogador escolhe quando negociar; uma venda paga 5% de comissao.
+- Ate 8 oportunidades podem ficar aguardando.
+- O jogo recupera oportunidades que poderiam ter sido geradas enquanto estava fechado (limite de 8).
+- Progresso e oportunidades sao salvos localmente no aparelho.
+
+O jogo continua offline e sem limite de carreira. Esta e a pasta-fonte Android; para gerar APK, abra o projeto no Android Studio e compile o modulo app.

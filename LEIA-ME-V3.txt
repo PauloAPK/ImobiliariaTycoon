@@ -1,0 +1,16 @@
+IMOBILIARIA TYCOON V3 - ANDROID
+
+Novidades:
+- Contratacao de cinco tipos de funcionarios, com bonus de chance de aceitacao.
+- Mapa de seis cidades com desbloqueio e valorizacao diferente dos imoveis.
+- Quatro estilos de escritorio personalizaveis.
+- Salvamento local do progresso, equipe, cidade e escritorio.
+- Carreira infinita: os imoveis e valores continuam escalando apos completar o catalogo.
+
+Para gerar APK:
+1. Abra esta pasta no Android Studio.
+2. Aguarde a sincronizacao do Gradle.
+3. Use Build > Build Bundle(s) / APK(s) > Build APK(s).
+4. O APK de debug sera gerado em app/build/outputs/apk/debug/.
+
+O projeto requer Android Studio e Android SDK instalados para compilacao.
