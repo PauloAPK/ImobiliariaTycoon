@@ -1,0 +1,64 @@
+
+name: Build Imobiliaria Tycoon APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main" ]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v4
+
+      - name: Configurar Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Preparar estrutura Android
+        run: |
+          mkdir -p app/src/main/assets
+          mkdir -p app/src/main/java/com/tycoon/imobiliaria
+          cp AndroidManifest.xml app/src/main/AndroidManifest.xml
+          cp MainActivity.java app/src/main/java/com/tycoon/imobiliaria/MainActivity.java
+          cp index.html app/src/main/assets/index.html
+          cat > app/build.gradle <<'EOF'
+          plugins {
+              id 'com.android.application'
+          }
+
+          android {
+              namespace 'com.tycoon.imobiliaria'
+              compileSdk 35
+
+              defaultConfig {
+                  applicationId 'com.tycoon.imobiliaria'
+                  minSdk 23
+                  targetSdk 35
+                  versionCode 1
+                  versionName '1.0'
+              }
+          }
+          EOF
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Gerar APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Disponibilizar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: ImobiliariaTycoon-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
