@@ -27,9 +27,11 @@ jobs:
         run: |
           mkdir -p app/src/main/assets
           mkdir -p app/src/main/java/com/tycoon/imobiliaria
+          mkdir -p app/src/main/res/drawable-nodpi
           cp AndroidManifest.xml app/src/main/AndroidManifest.xml
           cp MainActivity.java app/src/main/java/com/tycoon/imobiliaria/MainActivity.java
           cp index.html app/src/main/assets/index.html
+          cp ic_launcher.png app/src/main/res/drawable-nodpi/ic_launcher.png
           cat > app/build.gradle <<'EOF'
           plugins {
               id 'com.android.application'
@@ -60,5 +62,5 @@ jobs:
       - name: Disponibilizar APK
         uses: actions/upload-artifact@v4
         with:
-          name: ImobiliariaTycoon-APK
+          name: ImobiliariaTycoon-APK-TelaCheia
           path: app/build/outputs/apk/debug/app-debug.apk
